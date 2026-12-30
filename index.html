@@ -377,7 +377,7 @@
           <span class="sec-kicker">Repertuvar Hafızası</span>
           <h2>Atatürk’ün Sevdiği ve Dinlediği 10 Eser</h2>
         </div>
-        <p class="sec-sub">Karta tıkladığında <code>muzik/</code> klasöründeki MP3 çalar; tekrar basarsan duraklatılır.</p>
+        <p class="sec-sub">Karta tıkladığında MP3 çalar; tekrar basarsan duraklatılır.</p>
       </div>
 
       <div class="tracks-grid" id="tracksGrid"></div>
@@ -417,23 +417,23 @@
       <span id="playerMeta">10 eserden birine tıklayarak dinlemeye başla</span>
     </div>
     <div class="player-controls">
-      <audio id="audioPlayer" controls preload="metadata"></audio>
+      <audio id="audioPlayer" controls preload="none"></audio>
       <button class="p-btn" id="playerStop" type="button">Durdur</button>
     </div>
   </div>
 
   <script>
     const TRACKS = [
-      { id: 1, title: "Sarı Zeybek", meta: "Ege • Zeybek", src: "muzik/01-sari-zeybek.mp3", desc: "Cumhuriyetin kararlılık ve zarafetle özdeşleşen en bilinen zeybek ezgilerinden." },
-      { id: 2, title: "Havada Bulut Yok (Yemen Türküsü)", meta: "Anadolu • Türkü", src: "muzik/02-havada-bulut-yok.mp3", desc: "Tarihsel bellekte derin iz bırakan, çok sesli düzenlemelere de ilham veren türkü." },
-      { id: 3, title: "Yanık Ömer", meta: "Rumeli / Anadolu • Türkü", src: "muzik/03-yanik-omer.mp3", desc: "Halk müziğinin sade ve dokunaklı anlatımını taşıyan klasik repertuvar parçası." },
-      { id: 4, title: "Kırmızı Gülün Alı Var", meta: "Ege • Türkü", src: "muzik/04-kirmizi-gulun-ali-var.mp3", desc: "Derleme geleneğinin en sevilen örneklerinden; sohbet meclislerinde sıkça anılır." },
-      { id: 5, title: "Çökertme", meta: "Bodrum / Ege • Zeybek", src: "muzik/05-cokertme.mp3", desc: "Kıyı Ege’nin ritmik karakterini yansıtan güçlü zeybek melodisi." },
-      { id: 6, title: "Alişimin Kaşları Kara", meta: "Kütahya / Ege • Türkü", src: "muzik/06-alisimin-kaslari-kara.mp3", desc: "Lirik yapısı ve akıcı melodisiyle öne çıkan Anadolu türküsü." },
-      { id: 7, title: "Vardar Ovası", meta: "Rumeli • Ezgi", src: "muzik/07-vardar-ovasi.mp3", desc: "Balkan coğrafyasının enerjisini ve ortak kültürel mirasını taşıyan eser." },
-      { id: 8, title: "Bülbülüm Altın Kafeste", meta: "Rumeli • Ezgi", src: "muzik/08-bulbulum-altin-kafeste.mp3", desc: "Çocukluk ve gençlik hatıralarıyla anılan duygusal Rumeli türküsü." },
-      { id: 9, title: "Kimseye Etmem Şikâyet", meta: "İstanbul • Sanat Müziği", src: "muzik/09-kimseye-etmem-sikayet.mp3", desc: "Kemani Sarkis Efendi’nin rast makamındaki zarif bestesi." },
-      { id: 10, title: "Fikrimin İnce Gülü", meta: "İstanbul • Sanat Müziği", src: "muzik/10-fikrimin-ince-gulu.mp3", desc: "İsmail Hakkı Bey’in Cumhuriyet döneminin seçkin dinletilerinden olan eseri." }
+      { id: 1, title: "Sarı Zeybek", meta: "Ege • Zeybek", src: "01-sari-zeybek.mp3", desc: "Cumhuriyetin kararlılık ve zarafetle özdeşleşen en bilinen zeybek ezgilerinden." },
+      { id: 2, title: "Havada Bulut Yok (Yemen Türküsü)", meta: "Anadolu • Türkü", src: "02-havada-bulut-yok.mp3", desc: "Tarihsel bellekte derin iz bırakan, çok sesli düzenlemelere de ilham veren türkü." },
+      { id: 3, title: "Yanık Ömer", meta: "Rumeli / Anadolu • Türkü", src: "03-yanik-omer.mp3", desc: "Halk müziğinin sade ve dokunaklı anlatımını taşıyan klasik repertuvar parçası." },
+      { id: 4, title: "Kırmızı Gülün Alı Var", meta: "Ege • Türkü", src: "04-kirmizi-gulun-ali-var.mp3", desc: "Derleme geleneğinin en sevilen örneklerinden; sohbet meclislerinde sıkça anılır." },
+      { id: 5, title: "Çökertme", meta: "Bodrum / Ege • Zeybek", src: "05-cokertme.mp3", desc: "Kıyı Ege’nin ritmik karakterini yansıtan güçlü zeybek melodisi." },
+      { id: 6, title: "Alişimin Kaşları Kara", meta: "Kütahya / Ege • Türkü", src: "06-alisimin-kaslari-kara.mp3", desc: "Lirik yapısı ve akıcı melodisiyle öne çıkan Anadolu türküsü." },
+      { id: 7, title: "Vardar Ovası", meta: "Rumeli • Ezgi", src: "07-vardar-ovasi.mp3", desc: "Balkan coğrafyasının enerjisini ve ortak kültürel mirasını taşıyan eser." },
+      { id: 8, title: "Bülbülüm Altın Kafeste", meta: "Rumeli • Ezgi", src: "08-bulbulum-altin-kafeste.mp3", desc: "Çocukluk ve gençlik hatıralarıyla anılan duygusal Rumeli türküsü." },
+      { id: 9, title: "Kimseye Etmem Şikâyet", meta: "İstanbul • Sanat Müziği", src: "09-kimseye-etmem-sikayet.mp3", desc: "Kemani Sarkis Efendi’nin rast makamındaki zarif bestesi." },
+      { id: 10, title: "Fikrimin İnce Gülü", meta: "İstanbul • Sanat Müziği", src: "10-fikrimin-ince-gulu.mp3", desc: "İsmail Hakkı Bey’in Cumhuriyet döneminin seçkin dinletilerinden olan eseri." }
     ];
 
     const bar = document.getElementById("progressBar");
@@ -493,61 +493,94 @@
     const playerTitle = document.getElementById("playerTitle");
     const playerMeta = document.getElementById("playerMeta");
     let activeId = null;
+    let hasError = false;
+    let playToken = 0;
+
+    function getTrack(id) {
+      return TRACKS.find(t => t.id === id) || null;
+    }
 
     function stopTrack() {
+      playToken++;
       audio.pause();
       audio.removeAttribute("src");
       audio.load();
       activeId = null;
+      hasError = false;
       playerTitle.textContent = "Eser seçilmedi";
       playerMeta.textContent = "10 eserden birine tıklayarak dinlemeye başla";
       renderTracks();
     }
 
-    function toggleTrack(id) {
-      const track = TRACKS.find(t => t.id === id);
+    async function toggleTrack(id) {
+      const track = getTrack(id);
       if (!track) return;
 
-      if (activeId === id && !audio.paused) {
-        audio.pause();
-        return;
-      }
+      const token = ++playToken;
 
-      if (activeId === id && audio.paused && audio.getAttribute("src")) {
-        audio.play().catch(() => {
-          playerMeta.textContent = `Oynatılamadı: ${track.src}`;
-        });
-        return;
+      if (activeId === id && !hasError) {
+        if (!audio.paused) {
+          audio.pause();
+          return;
+        }
+        if (audio.getAttribute("src")) {
+          try {
+            await audio.play();
+          } catch (err) {
+            if (err && err.name !== "AbortError") {
+              hasError = true;
+              playerMeta.textContent = `Oynatılamadı: ${track.src}`;
+              renderTracks();
+            }
+          }
+          return;
+        }
       }
 
       activeId = id;
-      audio.src = track.src;
+      hasError = false;
+      audio.pause();
+      audio.src = encodeURI(track.src);
       playerTitle.textContent = `${String(track.id).padStart(2, "0")} — ${track.title}`;
       playerMeta.textContent = `${track.meta} • Yükleniyor...`;
       renderTracks();
 
-      audio.play().then(() => {
+      try {
+        await audio.play();
+        if (token !== playToken) return;
         playerMeta.textContent = `${track.meta} • Çalıyor`;
-      }).catch(() => {
-        playerMeta.textContent = `Dosya bulunamadı veya açılamadı: ${track.src}`;
-      });
+        renderTracks();
+      } catch (err) {
+        if (token !== playToken) return;
+        if (err && err.name === "AbortError") return;
+        hasError = true;
+        playerMeta.textContent = `Dosya açılamadı: ${track.src}`;
+        renderTracks();
+      }
     }
 
     function renderTracks() {
       const grid = document.getElementById("tracksGrid");
       if (!grid) return;
+
       grid.innerHTML = TRACKS.map(t => {
         const isCurrent = activeId === t.id;
-        const isPlaying = isCurrent && !audio.paused;
+        const isPlaying = isCurrent && !audio.paused && !hasError;
+        const statusText = hasError && isCurrent
+          ? "Hata — başka kayıt dene"
+          : isPlaying
+            ? "Çalıyor — duraklatmak için tıkla"
+            : isCurrent
+              ? "Duraklatıldı — devam için tıkla"
+              : "▶ Çalmak için tıkla";
+
         return `
           <article class="track-card ${isCurrent ? "playing" : ""}" data-track="${t.id}" tabindex="0" role="button" aria-label="${t.title} çal">
             <div class="track-num">${isPlaying ? "❚❚" : String(t.id).padStart(2, "0")}</div>
             <div>
               <div class="track-top"><h3>${t.title}</h3><span class="track-meta">${t.meta}</span></div>
               <p>${t.desc}</p>
-              <div class="track-foot">
-                <span>${isPlaying ? "Çalıyor — duraklatmak için tıkla" : isCurrent ? "Duraklatıldı — devam için tıkla" : "▶ Çalmak için tıkla"}</span>
-              </div>
+              <div class="track-foot"><span>${statusText}</span></div>
             </div>
           </article>
         `;
@@ -567,26 +600,28 @@
 
     document.getElementById("playerStop").addEventListener("click", stopTrack);
 
-    audio.addEventListener("pause", () => {
-      if (activeId !== null && audio.getAttribute("src")) {
-        const t = TRACKS.find(x => x.id === activeId);
-        if (t) playerMeta.textContent = `${t.meta} • Duraklatıldı`;
-      }
+    audio.addEventListener("playing", () => {
+      hasError = false;
+      const t = getTrack(activeId);
+      if (t) playerMeta.textContent = `${t.meta} • Çalıyor`;
       renderTracks();
     });
 
-    audio.addEventListener("play", () => {
-      if (activeId !== null) {
-        const t = TRACKS.find(x => x.id === activeId);
-        if (t) playerMeta.textContent = `${t.meta} • Çalıyor`;
+    audio.addEventListener("pause", () => {
+      if (activeId !== null && audio.getAttribute("src") && !hasError && !audio.ended) {
+        const t = getTrack(activeId);
+        if (t) playerMeta.textContent = `${t.meta} • Duraklatıldı`;
       }
       renderTracks();
     });
 
     audio.addEventListener("error", () => {
       if (activeId !== null && audio.getAttribute("src")) {
-        const t = TRACKS.find(x => x.id === activeId);
-        playerMeta.textContent = `Dosya bulunamadı: ${t ? t.src : "muzik/"}`;
+        hasError = true;
+        const code = audio.error ? audio.error.code : 0;
+        const t = getTrack(activeId);
+        playerMeta.textContent = `Ses hatası (kod ${code}): ${t ? t.src : ""}`;
+        renderTracks();
       }
     });
 
